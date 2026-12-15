@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Collecte SNS</title>
+<meta name="claude:search" content="Application de préparation de projet pour une entreprise : on se connecte avec son compte, on suit une liste arborescente d'informations et de fichiers à récolter, rangée par parties et rubriques, avec pour chaque ligne un bouton Récoltée et un bouton Envoyée. Tuiles arrondies colorées façon bento, tableau de bord avec anneau d'avancement, ordre de priorité des rubriques, boîte à idées et tableau d'avancement à trois colonnes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e9ebf2,#0b0f26);--card:light-dark(#fff,#161c42);--ink:light-dark(#10163a,#eef0fa);--muted:light-dark(#5a6080,#a4aacb);
+  --line:light-dark(#e3e6ef,#262e5c);--nuit:light-dark(#141b3d,#232c63);--nuit2:light-dark(#2a3466,#3a4690);--nuit3:light-dark(#222b58,#2c3672);--accent:#ffd447;
+  --vert:light-dark(#1f9d63,#4cd393);--vert-p:light-dark(#d9f2e4,#123a2a);--vert-f:light-dark(#16603d,#8fe9bc);
+  --bleu:light-dark(#3b6fe0,#7aa2ff);--bleu-p:light-dark(#dce5fb,#18285a);--bleu-f:light-dark(#1e4bb0,#a9c2ff);
+  --lilas:light-dark(#7b5ce0,#a58cff);--lilas-p:light-dark(#ece5fc,#2a1f5c);--lilas-f:light-dark(#5a3bc4,#cbbbff);
+  --orange:light-dark(#e39a1b,#f3b24a);--orange-p:light-dark(#fdebd0,#3f2a0c);--orange-f:light-dark(#8a4b00,#ffc979);
+  --rouge:light-dark(#d7362b,#ff7466);--rouge-p:light-dark(#fde3dc,#46170f);--rouge-f:light-dark(#9a2c17,#ffaa9c);
+  --jaune-p:light-dark(#fff1c2,#3d3209);--jaune-f:light-dark(#7a5800,#ffe08a);
+  --r:26px;--ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--num:"Space Grotesk","Inter",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--num);letter-spacing:-.02em;margin:0;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+
+/* Connexion */
+.login{min-height:100dvh;display:grid;place-items:center;padding-block:32px}
+.login-box{width:min(760px,100%);display:grid;gap:18px}
+.logo{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--nuit);color:var(--accent);font:700 22px var(--num);letter-spacing:.02em}
+.login h1{font-size:clamp(34px,6vw,52px);margin-top:14px}
+.login p{margin:0;color:var(--muted);max-width:60ch}
+.accounts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.acc{border:0;border-radius:22px;background:var(--card);padding:14px;display:grid;gap:10px;text-align:left;min-height:104px;align-content:space-between;transition:transform .15s}
+.acc:hover{transform:translateY(-2px)}
+.acc[aria-pressed=true]{background:var(--nuit);color:#fff}
+.acc b{font-family:var(--num);font-size:17px;line-height:1.15}
+.acc small{color:var(--muted);font-size:13px}.acc[aria-pressed=true] small{color:#c9cdea}
+.av{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font:700 14px var(--num);background:var(--c,var(--bleu-p));color:var(--cf,var(--bleu-f))}
+.pwd{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.pwd label{flex:1 1 260px;display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--muted)}
+input[type=text],input[type=password],input[type=search],input[type=url],select,textarea{border:2px solid transparent;background:var(--card);border-radius:18px;padding:13px 16px;font-size:16px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--bleu);outline:none}
+textarea{resize:vertical;min-height:84px}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:var(--card);color:var(--ink);text-decoration:none;white-space:nowrap}
+.btn.dark{background:var(--nuit);color:#fff}
+.btn.yellow{background:var(--accent);color:#141b3d}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sm{padding:8px 14px;min-height:38px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{color:var(--muted);font-size:14px}
+.demo{display:inline-flex;gap:8px;align-items:center;background:var(--jaune-p);color:var(--jaune-f);border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:500}
+
+/* En-tête et navigation */
+.top{display:flex;align-items:center;gap:14px;padding-block:18px}
+.top .logo{width:46px;height:46px;border-radius:15px;font-size:16px}
+.top h1{font-size:22px}
+.top .sub{color:var(--muted);font-size:13.5px}
+.top .me{margin-left:auto;display:flex;align-items:center;gap:10px}
+.me .who{text-align:right;line-height:1.2}.me .who b{display:block;font-size:14.5px}.me .who small{color:var(--muted);font-size:12.5px}
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;display:flex;gap:4px;background:var(--nuit);border-radius:28px;padding:6px;width:max-content;max-width:100%;margin:0 auto 22px;overflow-x:auto;scrollbar-width:none;box-shadow:0 10px 28px rgb(20 27 61 / .18)}
+.nav a{flex:none;display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:22px;color:#c9cdea;text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap;min-height:44px}
+.nav a:hover{color:#fff}
+.nav a[aria-current=page]{background:var(--accent);color:#141b3d}
+.nav .n{background:var(--rouge);color:#fff;border-radius:10px;font-size:11.5px;padding:1px 7px;font-family:var(--num)}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.blk{border-radius:var(--r);background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px;grid-column:span 12}
+.blk h3{font-size:19px}.blk .head{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}.s6{grid-column:span 6}.s8{grid-column:span 8}.s3{grid-column:span 3}
+.nuit{background:var(--nuit);color:#fff}.nuit .note{color:#c9cdea}
+.yel{background:var(--accent);color:#141b3d}.yel .note{color:#4a3f10}
+.p-bleu{background:var(--bleu-p);color:var(--bleu-f)}.p-lilas{background:var(--lilas-p);color:var(--lilas-f)}.p-vert{background:var(--vert-p);color:var(--vert-f)}.p-orange{background:var(--orange-p);color:var(--orange-f)}.p-rouge{background:var(--rouge-p);color:var(--rouge-f)}.p-jaune{background:var(--jaune-p);color:var(--jaune-f)}
+.big{font:700 clamp(44px,7vw,72px)/1 var(--num);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--accent) 0 var(--p),var(--nuit2) var(--p) 100%);display:grid;place-items:center}
+.ring i{width:112px;height:112px;border-radius:50%;background:var(--nuit);display:grid;place-items:center;font:700 30px var(--num);font-style:normal;color:#fff}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini{background:var(--nuit3);border-radius:16px;padding:10px 12px;display:grid;gap:2px}
+.mini b{font:600 22px var(--num)}.mini span{font-size:12.5px;color:#c9cdea}
+.bar{height:10px;border-radius:6px;background:color-mix(in srgb,currentColor 16%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;background:currentColor;border-radius:6px}
+.bar.two{display:flex}.bar.two i{border-radius:0}.bar.two i+i{opacity:.45}
+.tile-part{cursor:pointer;border:0;text-align:left;min-height:150px;justify-content:space-between}
+.tile-part h3{font-size:22px}
+.kv{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.kv b{font:600 18px var(--num)}
+
+/* Pastilles */
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.chip.vert{background:var(--vert-p);color:var(--vert-f)}.chip.bleu{background:var(--bleu-p);color:var(--bleu-f)}.chip.rouge{background:var(--rouge-p);color:var(--rouge-f)}.chip.orange{background:var(--orange-p);color:var(--orange-f)}.chip.lilas{background:var(--lilas-p);color:var(--lilas-f)}.chip.gris{background:var(--bg);color:var(--muted)}.chip.nuit{background:var(--nuit);color:#fff}.chip.jaune{background:var(--jaune-p);color:var(--jaune-f)}
+.rank{min-width:34px;height:34px;border-radius:12px;display:inline-grid;place-items:center;background:var(--nuit);color:var(--accent);font:700 15px var(--num);padding:0 6px}
+
+/* Lignes d'informations */
+.items{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border-radius:20px;padding:12px}
+.blk .item{background:var(--bg)}
+.item .t{font-weight:600;line-height:1.3}
+.item .d{color:var(--muted);font-size:14px;margin-top:2px}
+.item .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.item.fini .t{color:var(--muted)}
+.ticks{display:grid;gap:6px}
+.tick{border:0;border-radius:14px;padding:7px 12px 7px 9px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;min-height:40px;min-width:118px;background:var(--card);color:var(--muted);box-shadow:inset 0 0 0 2px var(--line)}
+.tick .box{width:20px;height:20px;border-radius:7px;box-shadow:inset 0 0 0 2px currentColor;display:grid;place-items:center;flex:none}
+.tick .box svg{width:14px;height:14px;opacity:0}
+.tick[aria-pressed=true].rec{background:var(--vert-p);color:var(--vert-f);box-shadow:none}
+.tick[aria-pressed=true].env{background:var(--bleu-p);color:var(--bleu-f);box-shadow:none}
+.tick[aria-pressed=true] .box{background:currentColor;box-shadow:none}.tick[aria-pressed=true] .box svg{opacity:1;stroke:var(--card)}
+.iacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.iacts .icobtn{background:var(--card)}
+.icobtn{border:0;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--card);color:var(--ink);text-decoration:none}
+.icobtn:hover{background:var(--nuit);color:#fff}
+
+/* Page Collecte */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools input[type=search]{flex:1 1 220px;width:auto}
+.seg{display:flex;gap:4px;background:var(--card);border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg button{flex:none;border:0;background:none;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap;color:var(--muted);min-height:38px}
+.seg button[aria-pressed=true]{background:var(--nuit);color:#fff}
+.part{margin-bottom:30px}
+.part-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:16px 20px;border-radius:var(--r)}
+.part-head h2{font-size:clamp(24px,3.4vw,32px)}
+.part-head .grow{flex:1}
+.rubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:12px}
+.rub{background:var(--card);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.rub-head{display:flex;align-items:center;gap:10px}
+.rub-head h3{font-size:19px;flex:1}
+.rub-head .cnt{font:600 14px var(--num);color:var(--muted)}
+.add{border:0;border-radius:16px;padding:11px 14px;background:transparent;display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;font-size:14px;min-height:44px;outline:2px dashed var(--line);outline-offset:-2px}
+.add:hover{color:var(--ink);outline-color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:6px 2px}
+.mailline{font-size:14px;line-height:1.6}.mailline .ico{width:17px;height:17px;vertical-align:-3px;margin-right:4px}
+
+/* Priorités */
+.prio{display:grid;gap:8px;max-width:820px}
+.prow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:10px 12px}
+.prow.drag{opacity:.4}.prow.over{box-shadow:inset 0 0 0 3px var(--accent)}
+.prow .grip{cursor:grab;color:var(--muted);display:grid;place-items:center;width:28px}
+.prow b{font-family:var(--num);font-size:17px}
+.prow .pm{display:flex;gap:6px;align-items:center}
+.prow:first-child{background:var(--nuit);color:#fff}.prow:first-child .note{color:#c9cdea}.prow:first-child .icobtn{background:var(--nuit2);color:#fff}
+
+/* Idées */
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.idea{border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px}
+.idea h3{font-size:19px}
+.idea p{margin:0;font-size:14.5px}
+.idea .foot{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.vote{border:0;border-radius:999px;padding:6px 12px;font-weight:700;font-family:var(--num);background:rgb(255 255 255 / .6);color:inherit;min-height:36px;display:inline-flex;gap:6px;align-items:center}
+.vote[aria-pressed=true]{background:var(--nuit);color:#fff}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;align-items:end}
+.form label{display:grid;gap:6px;font-weight:600;font-size:13.5px;color:var(--muted)}
+.form .full{grid-column:1/-1}
+.blk.nuit input,.blk.nuit select,.blk.nuit textarea{background:var(--nuit3);color:#fff}
+.blk:not(.nuit):not(.yel) input,.blk:not(.nuit):not(.yel) select,.blk:not(.nuit):not(.yel) textarea{background:var(--bg)}
+.blk.nuit label{color:#c9cdea}
+
+/* Avancement */
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.col{border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+.col h3{font-size:19px;display:flex;align-items:center;gap:8px;padding:4px 4px 2px}
+.col h3 .chip{margin-left:auto}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px;display:grid;gap:6px}
+.card b{font-weight:600;line-height:1.3}
+.card .cm{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.card .mv{display:flex;gap:4px}
+.card .mv .icobtn{width:34px;height:34px;border-radius:11px;background:var(--bg)}
+
+/* Journal */
+.log{display:grid;gap:6px;max-width:860px}
+.log div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:10px 14px;font-size:14.5px}
+.log time{color:var(--muted);font-size:13px;white-space:nowrap}
+
+/* Fenêtre */
+.modal{position:fixed;inset:0;z-index:50;background:rgb(11 15 38 / .45);display:grid;place-items:center;padding:16px}
+.sheet{background:var(--bg);border-radius:30px;width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:22px;display:grid;gap:14px}
+.sheet h2{font-size:26px}
+.sheet .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.who-list{display:flex;flex-wrap:wrap;gap:6px}
+.who-list label{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+.who-list input{accent-color:var(--nuit)}
+.files{display:grid;gap:6px}
+.files div{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:8px 12px;font-size:14px}
+.files div span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14.5px}
+.check input{width:20px;height:20px;accent-color:var(--rouge)}
+.warn{background:var(--rouge-p);color:var(--rouge-f);border-radius:16px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--nuit);color:#fff;border-radius:18px;padding:12px 18px;font-size:14.5px;box-shadow:0 12px 30px rgb(0 0 0 / .25);max-width:calc(100% - 32px)}
+footer{padding-block:20px 120px;color:var(--muted);font-size:13.5px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+footer button{border:0;background:none;color:inherit;text-decoration:underline;padding:0}
+
+@media (max-width:900px){.s7,.s5,.s4,.s6,.s8,.s3{grid-column:span 12}.kanban{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .nav{position:fixed;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:12px;right:12px;width:auto;margin:0;justify-content:space-between}
+  .nav a{padding:10px 12px}.nav a span.l{display:none}.nav a[aria-current=page] span.l{display:inline}
+  .me .who{display:none}.top h1{font-size:19px}
+  .hero{grid-template-columns:minmax(0,1fr)}.ring{width:120px;height:120px}.ring i{width:90px;height:90px;font-size:24px}
+  .item{grid-template-columns:minmax(0,1fr)}.ticks{display:flex;flex-wrap:wrap}
+  .prow{grid-template-columns:auto minmax(0,1fr) auto}.prow .grip{display:none}
+  .log div{grid-template-columns:auto minmax(0,1fr)}.log time{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast" class="toast" hidden></div>
+
+<script>
+{
+/* ---------------------------------------------------------------- Comptes (maquette : mot de passe non vérifié) */
+const USERS = [
+  { id: "patrice", nom: "Patrice Maire", role: "Direction", c: "--nuit" },
+  { id: "simon", nom: "Simon Ribic", role: "Chef de projet", c: "--bleu" },
+  { id: "matheo", nom: "Mathéo Maire", role: "", c: "--lilas" },
+  { id: "elodie", nom: "Élodie Selitto", role: "", c: "--vert" },
+  { id: "valerie", nom: "Valérie Maire", role: "", c: "--orange" },
+  { id: "lea", nom: "Léa Amri", role: "", c: "--rouge" },
+  { id: "invite", nom: "Invité", role: "Accès invité", c: "--gris", invite: true },
+];
+const MAIL = "faxprod.contact@gmail.com";
+const PALE = { "--nuit": ["var(--nuit)", "#fff"], "--bleu": ["var(--bleu-p)", "var(--bleu-f)"], "--lilas": ["var(--lilas-p)", "var(--lilas-f)"], "--vert": ["var(--vert-p)", "var(--vert-f)"], "--orange": ["var(--orange-p)", "var(--orange-f)"], "--rouge": ["var(--rouge-p)", "var(--rouge-f)"], "--gris": ["var(--bg)", "var(--muted)"] };
+const COULEURS = ["bleu", "lilas", "vert", "orange", "rouge", "jaune"];
+const LOGICIELS = ["Logiciel principal", "Atelier des étiquettes", "Atelier des publications", "Gestion des stocks", "Réservations Oh ! La Vache", "Planning Oh ! La Vache", "Autre"];
+
+/* ---------------------------------------------------------------- Outils */
+let seq = Date.now() % 100000;
+const uid = () => "i" + (seq++).toString(36);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $ = (s, r = document) => r.querySelector(s);
+const user = (id) => USERS.find((u) => u.id === id);
+const nomDe = (id) => user(id)?.nom || id;
+const prenom = (id) => (user(id)?.nom || id).split(" ")[0];
+const ini = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+const av = (id) => { const u = user(id), [b, f] = PALE[u?.c || "--gris"]; return `<span class="av" style="--c:${b};--cf:${f}">${esc(ini(u?.nom || id))}</span>`; };
+const quand = (ms) => { const d = new Date(ms), now = new Date(), j = new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const h = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  return j === 0 ? `aujourd'hui ${h}` : j === 864e5 ? `hier ${h}` : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); };
+const I = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${{
+  home: '<path d="M4 11 12 4l8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19.5z"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
+  prio: '<path d="M7 20V5M3.5 8.5 7 5l3.5 3.5M17 4v15M13.5 15.5 17 19l3.5-3.5"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  avance: '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  out: '<path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H15M10 16l-4-4 4-4M6 12h10"/>',
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  grip: '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
+  up: '<path d="m6 15 6-6 6 6"/>', down: '<path d="m6 9 6 6 6-6"/>', left: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>',
+  top: '<path d="M6 5h12M8 13l4-4 4 4M12 9v11"/>', fire: '<path d="M12 21a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-4 3 0-2-1-4-2-5-1 4-4 6-4 11a7 7 0 0 0 7 7z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+}[n] || ""}</svg>`;
+
+/* ---------------------------------------------------------------- Données de départ */
+const r = (nom, lignes = []) => ({ id: uid(), nom, items: lignes.map(([titre, detail, urgent]) => ({ id: uid(), titre, detail: detail || "", qui: [], autre: "", urgent: !!urgent, recolte: null, envoye: null, fichiers: [], note: "", par: "depart", at: Date.now() })) });
+function depart() {
+  const parts = [
+    { id: uid(), nom: "Général du groupe", couleur: "bleu", rubs: [
+      r("Politique"), r("Stratégie"),
+      r("RGPD", [["Registre des traitements de données", "Liste des fichiers qui contiennent des données personnelles (salariés, clients…)."], ["Nom du référent RGPD", "Qui s'occupe des données personnelles dans le groupe ?"]]),
+      r("Informatique", [["Accès administrateur Microsoft 365", "Pour brancher Outlook (mails et agendas) au logiciel. Voir avec le collègue qui gère le compte.", true], ["Liste du matériel du siège", "Ordinateurs, imprimantes, bornes de recharge, réseau."]]),
+      r("Achat", [["Liste des fournisseurs habituels"]]), r("Client", [["Liste des principaux clients"]]),
+      r("RH", [["Organigramme et liste des postes", "Qui fait quoi, dans quel service.", true], ["Horaires et jours de présence types"]]),
+      r("Sécurité", [["Plan d'évacuation et consignes du siège"]]), r("Histoire", [["Dates clés du groupe", "Création, rachats, ouvertures (OLV, LGAF, SNS Job's…)."]]), r("Divers") ] },
+    { id: uid(), nom: "Vie de groupe", couleur: "lilas", rubs: [r("Direction", [["Organigramme de la direction"]]), r("Manager"), r("Gestionnaire"), r("Vie quotidienne", [["Plan du siège à jour (rez-de-chaussée et étage)", "Avec le nom de chaque bureau."]])] },
+    { id: uid(), nom: "Performances", couleur: "vert", rubs: [r("Commerce"), r("GDV")] },
+  ];
+  const t = Date.now();
+  return {
+    parts, prio: parts.flatMap((p) => p.rubs.map((x) => x.id)),
+    idees: [
+      { id: uid(), titre: "Questionnaires internes", texte: "Pouvoir envoyer de petits questionnaires aux salariés depuis le logiciel.", cible: "Logiciel principal", par: "simon", at: t - 3 * 864e5, votes: ["simon"], statut: "plus tard" },
+      { id: uid(), titre: "Géolocalisation des véhicules", texte: "Brancher l'application de géolocalisation des véhicules pour voir le kilométrage et les trajets réels.", cible: "Logiciel principal", par: "simon", at: t - 2 * 864e5, votes: [], statut: "nouvelle" },
+      { id: uid(), titre: "Connexion à Outlook", texte: "Mails et agendas Outlook directement dans le logiciel, avec le compte Microsoft de chacun.", cible: "Logiciel principal", par: "simon", at: t - 864e5, votes: ["simon"], statut: "retenue" },
+    ],
+    avance: [
+      { id: uid(), titre: "Maquette 3D du siège", detail: "Présentée à la direction avec la vidéo et le PDF.", col: "fait", par: "simon", at: t - 6 * 864e5 },
+      { id: uid(), titre: "Accord de la direction pour lancer le projet", detail: "", col: "fait", par: "simon", at: t - 864e5 },
+      { id: uid(), titre: "Choix de l'hébergement : Supabase", detail: "Abonnement mensuel, tout l'intranet et le projet dessus.", col: "fait", par: "simon", at: t - 864e5 },
+      { id: uid(), titre: "Application de collecte des données", detail: "Cette application : maquette en cours.", col: "encours", par: "simon", at: t },
+      { id: uid(), titre: "Récolter les informations et fichiers", detail: "Voir l'onglet Collecte.", col: "afaire", par: "simon", at: t },
+      { id: uid(), titre: "Restructurer le projet ensemble", detail: "Une fois toutes les informations rassemblées.", col: "afaire", par: "simon", at: t },
+    ],
+    journal: [{ at: t, par: "simon", texte: "a créé l'espace de collecte" }],
+  };
+}
+const KEY = "sns-collecte-v1", UKEY = "sns-collecte-compte";
+let D; try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) { D = null; }
+if (!D || !D.parts) D = depart();
+let ME = null; try { ME = localStorage.getItem(UKEY); } catch (e) {}
+if (!user(ME)) ME = null;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
+const log = (texte) => { D.journal.unshift({ at: Date.now(), par: ME, texte }); D.journal = D.journal.slice(0, 300); };
+const invite = () => !!user(ME)?.invite;
+
+/* ---------------------------------------------------------------- Calculs */
+const allRubs = () => D.parts.flatMap((p) => p.rubs.map((rb) => ({ ...rb, part: p })));
+const findRub = (id) => { for (const p of D.parts) { const rb = p.rubs.find((x) => x.id === id); if (rb) return { rb, p }; } return {}; };
+const findItem = (id) => { for (const p of D.parts) for (const rb of p.rubs) { const it = rb.items.find((x) => x.id === id); if (it) return { it, rb, p }; } return {}; };
+const rang = (rubId) => { const i = D.prio.indexOf(rubId); return i < 0 ? 999 : i + 1; };
+const stats = (items) => ({ n: items.length, rec: items.filter((x) => x.recolte).length, env: items.filter((x) => x.envoye).length });
+const allItems = () => D.parts.flatMap((p) => p.rubs.flatMap((rb) => rb.items.map((it) => ({ it, rb, p }))));
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const aFaire = () => allItems().filter((x) => !x.it.recolte).sort((a, b) => (b.it.urgent - a.it.urgent) || (rang(a.rb.id) - rang(b.rb.id)) || (a.rb.items.indexOf(a.it) - b.rb.items.indexOf(b.it)));
+function syncPrio() { const ids = allRubs().map((x) => x.id); D.prio = D.prio.filter((id) => ids.includes(id)); ids.forEach((id) => { if (!D.prio.includes(id)) D.prio.push(id); }); }
+
+/* ---------------------------------------------------------------- Affichage */
+let VIEW = "accueil", FILTRE = "tout", Q = "";
+const VIEWS = [["accueil", "Accueil", "home"], ["collecte", "Collecte", "list"], ["priorites", "Priorités", "prio"], ["idees", "Idées", "bulb"], ["avancement", "Avancement", "avance"], ["journal", "Journal", "clock"]];
+function toast(t) { const el = $("#toast"); el.innerHTML = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3200); }
+
+function render() {
+  syncPrio(); save();
+  if (!ME) return renderLogin();
+  const nAf = aFaire().filter((x) => x.it.qui.includes(ME)).length;
+  $("#app").innerHTML = `<div class="wrap">
+    <header class="top"><span class="logo">SNS</span><div><h1>Préparation du projet</h1><div class="sub">Groupe SNS · collecte des informations</div></div>
+      <div class="me"><div class="who"><b>${esc(nomDe(ME))}</b><small>${esc(user(ME).role || "Accès complet")}</small></div>${av(ME)}<button class="icobtn" data-a="logout" title="Se déconnecter" aria-label="Se déconnecter">${I("out")}</button></div></header>
+    <nav class="nav" aria-label="Sections">${VIEWS.map(([k, l, ic]) => `<a href="#${k}" ${VIEW === k ? 'aria-current="page"' : ""}>${I(ic)}<span class="l">${l}</span>${k === "collecte" && nAf ? `<span class="n" title="Informations dont vous vous occupez">${nAf}</span>` : ""}</a>`).join("")}</nav>
+    <main id="main">${({ accueil, collecte, priorites, idees, avancement, journal })[VIEW]()}</main>
+    <footer><span class="demo">${I("bulb")} Maquette : les données restent dans ce navigateur. Version réelle : partagée entre tous, sur Supabase.</span>
+      <button data-a="reset">Remettre la maquette à zéro</button></footer></div>`;
+}
+
+function renderLogin() {
+  $("#app").innerHTML = `<div class="wrap login"><form class="login-box" id="loginForm">
+    <div><span class="logo">SNS</span><h1>Préparation du projet</h1></div>
+    <p>L'espace du Groupe SNS pour rassembler les informations et les fichiers nécessaires au logiciel principal, noter les idées et suivre l'avancement. Choisissez votre compte.</p>
+    <div class="accounts" role="radiogroup" aria-label="Compte">${USERS.map((u) => `<button type="button" class="acc" role="radio" data-u="${u.id}" aria-pressed="${loginSel === u.id}" aria-checked="${loginSel === u.id}">${av(u.id)}<span><b>${esc(u.nom)}</b><br><small>${esc(u.role || "Compte")}</small></span></button>`).join("")}</div>
+    <div class="pwd"><label for="pw">Mot de passe<input type="password" id="pw" autocomplete="current-password" ${loginSel ? "" : "disabled"} placeholder="${loginSel ? "Votre mot de passe" : "Choisissez d'abord votre compte"}"></label>
+      <button class="btn dark" ${loginSel ? "" : "disabled"}>Entrer ${I("right")}</button></div>
+    <span class="demo">${I("bulb")} Maquette : le mot de passe n'est pas encore vérifié. Les vrais comptes sécurisés seront créés sur Supabase.</span>
+  </form></div>`;
+}
+let loginSel = null;
+
+/* --- Accueil */
+function ligne(x, opts = {}) {
+  const { it, rb, p } = x, mine = it.qui.includes(ME);
+  const qui = [...it.qui.map((id) => `<span class="chip ${id === ME ? "nuit" : "gris"}">${I("user")}${esc(id === ME ? "Vous" : prenom(id))}</span>`), ...(it.autre ? [`<span class="chip gris">${I("user")}${esc(it.autre)}</span>`] : [])];
+  const sujet = `[Collecte SNS] ${rb.nom} : ${it.titre}`, corps = `Information : ${it.titre}\nRubrique : ${p.nom} › ${rb.nom}\n${it.detail ? "Précisions : " + it.detail + "\n" : ""}\nEnvoyé par ${nomDe(ME)}\n`;
+  return `<div class="item${it.recolte ? " fini" : ""}">
+    <div class="ticks">
+      <button class="tick rec" data-a="rec" data-id="${it.id}" aria-pressed="${!!it.recolte}" ${invite() ? "disabled" : ""} title="${it.recolte ? `Récoltée par ${esc(nomDe(it.recolte.par))}, ${quand(it.recolte.at)}` : "Marquer comme récoltée"}"><span class="box">${I("check")}</span>Récoltée</button>
+      <button class="tick env" data-a="env" data-id="${it.id}" aria-pressed="${!!it.envoye}" ${invite() ? "disabled" : ""} title="${it.envoye ? `Envoyée par ${esc(nomDe(it.envoye.par))}, ${quand(it.envoye.at)}` : "Marquer comme envoyée à " + MAIL}"><span class="box">${I("check")}</span>Envoyée</button>
+    </div>
+    <div><div class="t">${esc(it.titre)}</div>${it.detail ? `<div class="d">${esc(it.detail)}</div>` : ""}
+      <div class="meta">${opts.rub ? `<span class="rank" style="min-width:26px;height:24px;border-radius:9px;font-size:12px" title="Priorité de la rubrique">${rang(rb.id)}</span><span class="chip ${p.couleur === "jaune" ? "jaune" : p.couleur}">${esc(rb.nom)}</span>` : ""}
+        ${it.urgent ? `<span class="chip rouge">${I("fire")}Urgent</span>` : ""}${qui.join("") || `<span class="chip gris">Personne pour l'instant</span>`}
+        ${it.fichiers.length ? `<span class="chip bleu">${I("file")}${it.fichiers.length} fichier${it.fichiers.length > 1 ? "s" : ""}</span>` : ""}
+        ${it.recolte ? `<span class="chip vert">Récoltée · ${esc(prenom(it.recolte.par))}, ${quand(it.recolte.at)}</span>` : ""}${it.envoye ? `<span class="chip bleu">Envoyée · ${esc(prenom(it.envoye.par))}, ${quand(it.envoye.at)}</span>` : ""}</div>
+    <div class="iacts">${!mine && !it.recolte && !invite() ? `<button class="btn sm ghost" data-a="moi" data-id="${it.id}">Je m'en occupe</button>` : ""}
+      <a class="icobtn" href="mailto:${MAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}" title="Préparer le mail vers ${MAIL}" aria-label="Envoyer par mail">${I("mail")}</a>
+      <button class="icobtn" data-a="edit" data-id="${it.id}" title="Ouvrir / modifier" aria-label="Ouvrir ${esc(it.titre)}">${I("edit")}</button></div></div></div>`;
+}
+function accueil() {
+  const items = allItems().map((x) => x.it), s = stats(items), af = aFaire(), first = findRub(D.prio[0]);
+  const mes = allItems().filter((x) => x.it.qui.includes(ME) && !x.it.envoye);
+  const restants = first.rb ? first.rb.items.filter((i) => !i.recolte) : [];
+  return `<section class="bento">
+    <div class="blk nuit s7"><div class="hero"><div class="ring" style="--p:${pct(s.rec, s.n)}%"><i>${pct(s.rec, s.n)} %</i></div>
+      <div style="display:grid;gap:12px"><h2 style="font-size:clamp(26px,3.4vw,36px)">Collecte des informations</h2>
+        <div class="minis"><div class="mini"><b>${s.n - s.rec}</b><span>à récolter</span></div><div class="mini"><b>${s.rec}</b><span>récoltées</span></div><div class="mini"><b>${s.env}</b><span>envoyées</span></div></div>
+        <div class="note">Envoi des fichiers et informations à <b style="color:#fff">${MAIL}</b></div></div></div></div>
+    <div class="blk yel s5"><div class="head"><span class="note">En priorité n° ${first.rb ? rang(first.rb.id) : 1}</span><a class="btn sm dark" href="#priorites">Changer l'ordre</a></div>
+      <div class="big" style="font-size:clamp(40px,6vw,60px)">${esc(first.rb?.nom || "—")}</div>
+      <div class="note">${esc(first.p?.nom || "")} · ${restants.length ? `${restants.length} information${restants.length > 1 ? "s" : ""} à récolter` : first.rb?.items.length ? "tout est récolté" : "aucune information listée pour l'instant"}</div>
+      ${!first.rb?.items.length && !invite() && first.rb ? `<button class="btn dark" data-a="newItem" data-id="${first.rb.id}" style="align-self:flex-start">${I("plus")} Ajouter ce qu'il faut récolter</button>` : ""}
+      ${restants.slice(0, 2).map((i) => `<div style="background:rgb(255 255 255 / .55);border-radius:16px;padding:10px 12px;font-weight:600;font-size:14.5px">${esc(i.titre)}</div>`).join("")}</div>
+    ${D.parts.map((p) => { const st = stats(p.rubs.flatMap((x) => x.items)); return `<button class="blk tile-part p-${p.couleur} s4" data-a="goPart" data-id="${p.id}"><div class="head"><h3>${esc(p.nom)}</h3><span class="chip" style="background:rgb(255 255 255 / .55)">${p.rubs.length} rubriques</span></div>
+      <div style="display:grid;gap:8px;width:100%"><div class="kv"><span><b>${st.rec}</b> / ${st.n} récoltées</span><span><b>${st.env}</b> envoyées</span></div>
+      <div class="bar two"><i style="width:${pct(st.env, st.n)}%"></i><i style="width:${pct(st.rec - st.env, st.n)}%"></i></div></div></button>`; }).join("")}
+    <div class="blk s7"><div class="head"><h3>À récolter maintenant</h3><a class="btn sm ghost" href="#collecte">Tout voir</a></div>
+      <div class="items">${af.slice(0, 6).map((x) => ligne(x, { rub: true })).join("") || `<p class="empty">Tout est récolté. Bravo !</p>`}</div>
+      <p class="note" style="margin:0">Classé selon l'ordre des priorités, les informations urgentes en premier.</p></div>
+    <div class="s5" style="display:flex;flex-direction:column;gap:12px">
+    <div class="blk"><div class="head"><h3>${invite() ? "Compte invité" : "Vos tâches"}</h3>${invite() ? "" : `<span class="chip nuit">${mes.length}</span>`}</div>
+      ${invite() ? `<p class="note" style="margin:0">Le compte invité peut consulter, ajouter des informations à récolter et proposer des idées.</p>`
+        : `<div class="items">${mes.slice(0, 5).map((x) => ligne(x, { rub: true })).join("") || `<p class="empty">Rien pour vous pour l'instant. Touchez « Je m'en occupe » sur une information pour la prendre en charge.</p>`}</div>`}</div>
+    <div class="blk p-jaune"><div class="head"><h3>Dernières idées</h3><a class="btn sm dark" href="#idees">Boîte à idées</a></div>
+      ${D.idees.slice().sort((a, b) => b.at - a.at).slice(0, 3).map((i) => `<div style="background:rgb(255 255 255 / .55);border-radius:16px;padding:10px 12px"><b>${esc(i.titre)}</b><div class="note" style="color:inherit;opacity:.8">${esc(i.cible)} · ${esc(prenom(i.par))}</div></div>`).join("") || `<p class="empty">Aucune idée pour l'instant.</p>`}</div>
+    <div class="blk p-lilas"><div class="head"><h3>Avancement du projet</h3><a class="btn sm dark" href="#avancement">Voir</a></div>
+      <div class="kv">${[["fait", "Fait"], ["encours", "En cours"], ["afaire", "À faire"]].map(([k, l]) => `<span><b>${D.avance.filter((a) => a.col === k).length}</b> ${l.toLowerCase()}</span>`).join("")}</div>
+      ${D.avance.filter((a) => a.col === "encours").slice(0, 3).map((a) => `<div style="background:rgb(255 255 255 / .55);border-radius:16px;padding:10px 12px;font-weight:600">${esc(a.titre)}</div>`).join("")}</div></div>
+  </section>`;
+}
+
+/* --- Collecte */
+function collecte() {
+  const q = Q.trim().toLowerCase();
+  const keep = (it) => (FILTRE === "tout" || (FILTRE === "arecolter" && !it.recolte) || (FILTRE === "aenvoyer" && it.recolte && !it.envoye) || (FILTRE === "envoyees" && it.envoye) || (FILTRE === "moi" && it.qui.includes(ME)))
+    && (!q || (it.titre + " " + it.detail + " " + it.autre).toLowerCase().includes(q));
+  const filtres = [["tout", "Tout"], ["arecolter", "À récolter"], ["aenvoyer", "Récoltées, à envoyer"], ["envoyees", "Envoyées"], ...(invite() ? [] : [["moi", "Mes tâches"]])];
+  return `<div class="tools"><input type="search" id="q" placeholder="Rechercher une information…" value="${esc(Q)}" aria-label="Rechercher">
+      <div class="seg">${filtres.map(([k, l]) => `<button data-a="filtre" data-k="${k}" aria-pressed="${FILTRE === k}">${l}</button>`).join("")}</div>
+      ${invite() ? "" : `<button class="btn dark" data-a="newPart">${I("plus")} Nouvelle partie</button>`}</div>
+    <div class="mailline note" style="margin:-4px 0 18px">${I("mail")} Les informations et fichiers récoltés s'envoient à <b style="color:var(--ink)">${MAIL}</b>. Le bouton enveloppe prépare le mail ; cochez ensuite « Envoyée ».</div>
+    ${D.parts.map((p) => { const st = stats(p.rubs.flatMap((x) => x.items));
+      return `<section class="part" id="p-${p.id}"><div class="part-head p-${p.couleur}"><h2>${esc(p.nom)}</h2><span class="chip" style="background:rgb(255 255 255 / .55)">${st.rec} / ${st.n} récoltées</span><span class="grow"></span>
+        ${invite() ? "" : `<button class="btn sm" data-a="newRub" data-id="${p.id}">${I("plus")} Rubrique</button><button class="icobtn" data-a="editPart" data-id="${p.id}" aria-label="Renommer ou supprimer la partie">${I("edit")}</button>`}</div>
+        <div class="rubs">${p.rubs.slice().sort((a, b) => rang(a.id) - rang(b.id)).map((rb) => { const its = rb.items.filter(keep), s2 = stats(rb.items);
+          if (q && !its.length) return "";
+          return `<article class="rub" id="r-${rb.id}"><div class="rub-head"><span class="rank" title="Ordre de priorité">${rang(rb.id)}</span><h3>${esc(rb.nom)}</h3><span class="cnt">${s2.rec}/${s2.n}</span>
+            ${invite() ? "" : `<button class="icobtn" data-a="editRub" data-id="${rb.id}" aria-label="Renommer ou supprimer la rubrique">${I("edit")}</button>`}</div>
+            ${s2.n ? `<div class="bar two" style="color:var(--${p.couleur === "jaune" ? "orange" : p.couleur})"><i style="width:${pct(s2.env, s2.n)}%"></i><i style="width:${pct(s2.rec - s2.env, s2.n)}%"></i></div>` : ""}
+            <div class="items">${its.map((it) => ligne({ it, rb, p })).join("") || `<p class="empty">${rb.items.length ? "Rien avec ce filtre." : "Aucune information pour l'instant."}</p>`}</div>
+            <button class="add" data-a="newItem" data-id="${rb.id}">${I("plus")} Ajouter une information à récolter</button></article>`; }).join("")}</div></section>`; }).join("")}`;
+}
+
+/* --- Priorités */
+function priorites() {
+  return `<section class="bento"><div class="blk nuit s12" style="grid-column:span 12"><h2 style="font-size:clamp(26px,3.6vw,38px)">Ordre de priorité</h2>
+    <p class="note" style="margin:0;max-width:70ch">Mettez en haut ce qu'il faut récolter d'abord (par exemple si la direction demande la GDV avant le RGPD). Cet ordre classe la liste « À récolter maintenant » de l'accueil et les rubriques de la collecte. Glissez une ligne, ou utilisez les flèches.</p></div></section>
+    <div class="prio" id="prio">${D.prio.map((id, i) => { const { rb, p } = findRub(id); if (!rb) return ""; const s = stats(rb.items);
+      return `<div class="prow" draggable="${!invite()}" data-id="${id}"><span class="grip" aria-hidden="true">${I("grip")}</span><span class="rank">${i + 1}</span>
+        <div><b>${esc(rb.nom)}</b><div class="note">${esc(p.nom)} · ${s.n - s.rec} à récolter sur ${s.n}</div></div>
+        ${invite() ? "" : `<div class="pm"><button class="icobtn" data-a="pTop" data-id="${id}" ${i ? "" : "disabled"} title="Mettre en premier" aria-label="Mettre ${esc(rb.nom)} en premier">${I("top")}</button><button class="icobtn" data-a="pUp" data-id="${id}" ${i ? "" : "disabled"} aria-label="Monter ${esc(rb.nom)}">${I("up")}</button><button class="icobtn" data-a="pDown" data-id="${id}" ${i < D.prio.length - 1 ? "" : "disabled"} aria-label="Descendre ${esc(rb.nom)}">${I("down")}</button></div>`}</div>`; }).join("")}</div>`;
+}
+
+/* --- Idées */
+let IFILTRE = "toutes";
+function idees() {
+  const ST = { nouvelle: ["Nouvelle", "gris"], retenue: ["Retenue", "vert"], "plus tard": ["Plus tard", "orange"] };
+  const list = D.idees.filter((i) => IFILTRE === "toutes" || i.cible === IFILTRE).sort((a, b) => b.votes.length - a.votes.length || b.at - a.at);
+  const cibles = [...new Set([...LOGICIELS.filter((l) => l !== "Autre"), ...D.idees.map((i) => i.cible)])];
+  return `<section class="bento"><form class="blk nuit s12" id="ideaForm" style="grid-column:span 12"><h2 style="font-size:clamp(26px,3.6vw,38px)">Boîte à idées</h2>
+      <p class="note" style="margin:0">Les idées en vrac, pour le logiciel principal et tous les logiciels qui en découlent.</p>
+      <div class="form"><label for="iT">Idée<input type="text" id="iT" required maxlength="80" placeholder="Ex. : un tableau de bord pour la direction"></label>
+        <label for="iC">Pour<select id="iC">${LOGICIELS.map((l) => `<option>${esc(l)}</option>`).join("")}</select></label>
+        <label for="iX" class="full">Détails (facultatif)<textarea id="iX" maxlength="600" placeholder="À quoi ça servirait, pour qui…"></textarea></label>
+        <div><button class="btn yellow">${I("plus")} Ajouter l'idée</button></div></div></form></section>
+    <div class="tools"><div class="seg">${["toutes", ...cibles].map((c) => `<button data-a="ifiltre" data-k="${esc(c)}" aria-pressed="${IFILTRE === c}">${c === "toutes" ? "Toutes" : esc(c)}</button>`).join("")}</div></div>
+    <div class="ideas">${list.map((i, k) => { const col = ["jaune", "bleu", "lilas", "vert", "orange", "rouge"][k % 6], [sl, sc] = ST[i.statut] || ST.nouvelle;
+      return `<article class="idea p-${col}"><div class="head" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="chip" style="background:rgb(255 255 255 / .6)">${esc(i.cible)}</span>
+        ${invite() ? `<span class="chip ${sc}">${sl}</span>` : `<select data-a="istatut" data-id="${i.id}" aria-label="Statut de l'idée" style="width:auto;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:rgb(255 255 255 / .6)">${Object.entries(ST).map(([k, [l]]) => `<option value="${k}" ${i.statut === k ? "selected" : ""}>${l}</option>`).join("")}</select>`}</div>
+        <h3>${esc(i.titre)}</h3>${i.texte ? `<p>${esc(i.texte)}</p>` : ""}
+        <div class="foot"><button class="vote" data-a="vote" data-id="${i.id}" aria-pressed="${i.votes.includes(ME)}" title="Je soutiens cette idée">▲ ${i.votes.length}</button><span>${esc(prenom(i.par))} · ${quand(i.at)}</span>
+          ${i.par === ME || ME === "patrice" || ME === "simon" ? `<button class="icobtn" data-a="iDel" data-id="${i.id}" style="margin-left:auto;background:rgb(255 255 255 / .6);color:inherit" aria-label="Supprimer l'idée">${I("trash")}</button>` : ""}</div></article>`; }).join("") || `<p class="empty">Aucune idée ici pour l'instant.</p>`}</div>`;
+}
+
+/* --- Avancement */
+function avancement() {
+  const COLS = [["fait", "Fait", "p-vert", "vert"], ["encours", "En cours", "p-jaune", "orange"], ["afaire", "À faire", "p-bleu", "bleu"]], s = stats(allItems().map((x) => x.it));
+  return `<section class="bento">
+    <div class="blk nuit s8"><h2 style="font-size:clamp(26px,3.6vw,38px)">Avancement du projet</h2><p class="note" style="margin:0">Ce qui a été fait, ce qui est en cours et ce qui reste à faire. Déplacez une carte avec les flèches.</p>
+      <div class="minis">${COLS.map(([k, l]) => `<div class="mini"><b>${D.avance.filter((a) => a.col === k).length}</b><span>${l}</span></div>`).join("")}</div></div>
+    <div class="blk yel s4"><span class="note">Collecte des informations</span><div class="big">${pct(s.rec, s.n)} %</div><div class="note">${s.rec} récoltées sur ${s.n} · ${s.env} envoyées</div><div class="bar"><i style="width:${pct(s.rec, s.n)}%;background:#141b3d"></i></div></div></section>
+    ${invite() ? "" : `<form class="blk" id="avForm" style="margin-bottom:12px"><div class="form"><label for="aT">Étape<input type="text" id="aT" required maxlength="80" placeholder="Ex. : liste des fournisseurs récupérée"></label>
+      <label for="aC">Où<select id="aC">${COLS.map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select></label>
+      <label for="aX">Précision (facultatif)<input type="text" id="aX" maxlength="160"></label><div><button class="btn dark">${I("plus")} Ajouter</button></div></div></form>`}
+    <div class="kanban">${COLS.map(([k, l, cls, chip], ci) => { const list = D.avance.filter((a) => a.col === k).sort((a, b) => b.at - a.at);
+      return `<section class="col ${cls}"><h3>${l}<span class="chip" style="background:rgb(255 255 255 / .6)">${list.length}</span></h3>
+        ${list.map((a) => `<div class="card"><b>${esc(a.titre)}</b>${a.detail ? `<span class="note">${esc(a.detail)}</span>` : ""}
+          <div class="cm"><span class="note">${esc(prenom(a.par))} · ${quand(a.at)}</span>${invite() ? "" : `<div class="mv">${ci ? `<button class="icobtn" data-a="mv" data-id="${a.id}" data-d="-1" aria-label="Vers « ${COLS[ci - 1][1]} »">${I("left")}</button>` : ""}${ci < 2 ? `<button class="icobtn" data-a="mv" data-id="${a.id}" data-d="1" aria-label="Vers « ${COLS[ci + 1][1]} »">${I("right")}</button>` : ""}<button class="icobtn" data-a="avDel" data-id="${a.id}" aria-label="Supprimer">${I("trash")}</button></div>`}</div></div>`).join("") || `<p class="empty">Rien ici.</p>`}</section>`; }).join("")}</div>`;
+}
+
+/* --- Journal */
+function journal() {
+  return `<section class="bento"><div class="blk nuit s12" style="grid-column:span 12"><h2 style="font-size:clamp(26px,3.6vw,38px)">Qui a fait quoi</h2><p class="note" style="margin:0">Chaque action est notée avec le nom du compte et l'heure.</p></div></section>
+    <div class="log">${D.journal.slice(0, 120).map((j) => `<div>${av(j.par)}<span><b>${esc(prenom(j.par))}</b> ${esc(j.texte)}</span><time>${quand(j.at)}</time></div>`).join("")}</div>`;
+}
+
+/* ---------------------------------------------------------------- Fenêtres (ajout, modification) */
+function modal(html) { $("#modal").innerHTML = html ? `<div class="modal" data-a="closeBg"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>` : ""; if (html) setTimeout(() => $("#modal input,#modal textarea")?.focus(), 30); }
+let EDIT = null, FICH = [];
+function itemSheet(id, rubId) {
+  const found = id ? findItem(id) : { it: { titre: "", detail: "", qui: [], autre: "", urgent: false, fichiers: [], note: "" }, ...findRub(rubId) };
+  EDIT = { id, rubId: found.rb.id }; FICH = [...found.it.fichiers];
+  const it = found.it;
+  modal(`<form id="itemForm" style="display:grid;gap:14px"><div><span class="note">${esc(found.p.nom)} › ${esc(found.rb.nom)}</span><h2>${id ? "Information à récolter" : "Nouvelle information à récolter"}</h2></div>
+    <div class="form"><label class="full" for="fT">Quelle information ou quel fichier ?<input type="text" id="fT" required maxlength="120" value="${esc(it.titre)}" placeholder="Ex. : liste des fournisseurs habituels"></label>
+      <label class="full" for="fD">Précisions : où la trouver, auprès de qui…<textarea id="fD" maxlength="600">${esc(it.detail)}</textarea></label></div>
+    <div><div class="note" style="font-weight:600;margin-bottom:6px">Qui s'en occupe ?</div><div class="who-list">${USERS.filter((u) => !u.invite).map((u) => `<label><input type="checkbox" name="qui" value="${u.id}" ${it.qui.includes(u.id) ? "checked" : ""}>${esc(u.nom)}</label>`).join("")}</div></div>
+    <div class="form"><label for="fA">Autre personne (hors comptes)<input type="text" id="fA" maxlength="60" value="${esc(it.autre)}" placeholder="Ex. : le comptable, le service achats"></label>
+      <label class="check" style="color:var(--ink)"><input type="checkbox" id="fU" ${it.urgent ? "checked" : ""}> Urgent (passe en tête de liste)</label></div>
+    <div><div class="note" style="font-weight:600;margin-bottom:6px">Fichiers</div><div class="files" id="fList"></div>
+      ${invite() ? "" : `<label class="btn sm ghost" style="margin-top:8px;cursor:pointer">${I("file")} Joindre des fichiers<input type="file" id="fF" multiple hidden></label>`}
+      <p class="note" style="margin:6px 0 0">Maquette : seul le nom du fichier est gardé. Version réelle : les fichiers seront rangés sur Supabase.</p></div>
+    <label class="form" for="fN" style="display:grid;gap:6px;font-weight:600;font-size:13.5px;color:var(--muted)">Note<textarea id="fN" maxlength="600" style="min-height:64px">${esc(it.note)}</textarea></label>
+    ${id ? `<p class="note" style="margin:0">Ajoutée par ${esc(it.par === "depart" ? "la liste de départ" : nomDe(it.par))}, ${quand(it.at)}.</p>` : ""}
+    <div id="delZone"></div>
+    <div class="row">${id && !invite() ? `<button type="button" class="btn ghost" data-a="itemDelAsk" style="margin-right:auto">${I("trash")} Supprimer</button>` : ""}<button type="button" class="btn ghost" data-a="close">Annuler</button><button class="btn dark">${id ? "Enregistrer" : "Ajouter"}</button></div></form>`);
+  drawFiles();
+}
+function drawFiles() { const el = $("#fList"); if (!el) return; el.innerHTML = FICH.map((f, i) => `<div>${I("file")}<span>${esc(f.nom)}</span><small class="note">${f.ko} Ko</small>${invite() ? "" : `<button type="button" class="icobtn" data-a="fDel" data-i="${i}" aria-label="Retirer ${esc(f.nom)}">${I("trash")}</button>`}</div>`).join("") || `<span class="note">Aucun fichier joint.</span>`; }
+function nameSheet(kind, id) {
+  const isPart = kind === "part", obj = isPart ? D.parts.find((p) => p.id === id) : findRub(id).rb, isNew = !id;
+  const parent = kind === "rubNew" ? D.parts.find((p) => p.id === EDIT) : null;
+  modal(`<form id="nameForm" data-kind="${kind}" data-id="${id || ""}" style="display:grid;gap:14px"><h2>${kind === "partNew" ? "Nouvelle partie" : kind === "rubNew" ? `Nouvelle rubrique · ${esc(parent.nom)}` : isPart ? "Partie" : "Rubrique"}</h2>
+    <label class="form" for="nN" style="display:grid;gap:6px;font-weight:600;font-size:13.5px;color:var(--muted)">Nom<input type="text" id="nN" required maxlength="60" value="${esc(obj?.nom || "")}"></label>
+    ${kind === "partNew" || isPart ? `<div><div class="note" style="font-weight:600;margin-bottom:6px">Couleur</div><div class="who-list">${COULEURS.map((c) => `<label class="p-${c}" style="background:var(--${c === "jaune" ? "jaune-p" : c + "-p"});color:var(--${c === "jaune" ? "jaune-f" : c + "-f"})"><input type="radio" name="coul" value="${c}" ${(obj?.couleur || "orange") === c ? "checked" : ""}>${c[0].toUpperCase() + c.slice(1)}</label>`).join("")}</div></div>` : ""}
+    <div id="delZone"></div>
+    <div class="row">${obj && !isNew ? `<button type="button" class="btn ghost" data-a="${isPart ? "partDelAsk" : "rubDelAsk"}" style="margin-right:auto">${I("trash")} Supprimer</button>` : ""}<button type="button" class="btn ghost" data-a="close">Annuler</button><button class="btn dark">${obj ? "Enregistrer" : "Créer"}</button></div></form>`);
+}
+
+/* ---------------------------------------------------------------- Actions */
+const A = {
+  logout: () => { log("s'est déconnecté"); ME = null; loginSel = null; try { localStorage.removeItem(UKEY); } catch (e) {} render(); },
+  reset: () => modal(`<h2>Remettre à zéro ?</h2><p class="note" style="margin:0">Toutes les informations ajoutées dans cette maquette (sur ce navigateur) seront effacées.</p><div class="row"><button class="btn ghost" data-a="close">Annuler</button><button class="btn dark" data-a="resetOk">Remettre à zéro</button></div>`),
+  resetOk: () => { D = depart(); modal(""); render(); toast("Maquette remise à zéro."); },
+  close: () => modal(""), closeBg: (b, e) => { if (e.target === b) modal(""); },
+  goPart: (b) => { location.hash = "collecte"; setTimeout(() => document.getElementById("p-" + b.dataset.id)?.scrollIntoView({ behavior: "smooth" }), 60); },
+  rec: (b) => { const { it } = findItem(b.dataset.id); it.recolte = it.recolte ? null : { par: ME, at: Date.now() }; if (!it.recolte) it.envoye = null;
+    log(`${it.recolte ? "a récolté" : "a décoché « récoltée » pour"} « ${it.titre} »`); keepScroll(render); if (it.recolte) toast(`« ${esc(it.titre)} » est récoltée. Pensez à l'envoyer à ${MAIL}.`); },
+  env: (b) => { const { it } = findItem(b.dataset.id); it.envoye = it.envoye ? null : { par: ME, at: Date.now() }; if (it.envoye && !it.recolte) it.recolte = { par: ME, at: Date.now() };
+    log(`${it.envoye ? "a envoyé" : "a décoché « envoyée » pour"} « ${it.titre} »`); keepScroll(render); },
+  moi: (b) => { const { it } = findItem(b.dataset.id); if (!it.qui.includes(ME)) it.qui.push(ME); log(`s'occupe de « ${it.titre} »`); keepScroll(render); toast("C'est noté : elle apparaît dans vos tâches."); },
+  edit: (b) => itemSheet(b.dataset.id), newItem: (b) => itemSheet(null, b.dataset.id),
+  filtre: (b) => { FILTRE = b.dataset.k; render(); }, ifiltre: (b) => { IFILTRE = b.dataset.k; render(); },
+  newPart: () => nameSheet("partNew"), editPart: (b) => nameSheet("part", b.dataset.id),
+  newRub: (b) => { EDIT = b.dataset.id; nameSheet("rubNew"); }, editRub: (b) => nameSheet("rub", b.dataset.id),
+  fDel: (b) => { FICH.splice(+b.dataset.i, 1); drawFiles(); },
+  itemDelAsk: () => { $("#delZone").innerHTML = `<div class="warn">Supprimer cette information pour tout le monde ?<button type="button" class="btn sm dark" data-a="itemDel">Oui, supprimer</button></div>`; },
+  itemDel: () => { const { it, rb } = findItem(EDIT.id); rb.items.splice(rb.items.indexOf(it), 1); log(`a supprimé « ${it.titre} »`); modal(""); render(); },
+  rubDelAsk: () => { const id = $("#nameForm").dataset.id, { rb } = findRub(id); $("#delZone").innerHTML = `<div class="warn">Supprimer la rubrique « ${esc(rb.nom)} »${rb.items.length ? ` et ses ${rb.items.length} information(s)` : ""} ?<button type="button" class="btn sm dark" data-a="rubDel">Oui, supprimer</button></div>`; },
+  rubDel: () => { const id = $("#nameForm").dataset.id, { rb, p } = findRub(id); p.rubs.splice(p.rubs.indexOf(rb), 1); log(`a supprimé la rubrique « ${rb.nom} »`); modal(""); render(); },
+  partDelAsk: () => { const p = D.parts.find((x) => x.id === $("#nameForm").dataset.id); $("#delZone").innerHTML = `<div class="warn">Supprimer la partie « ${esc(p.nom)} » et ses ${p.rubs.length} rubrique(s) ?<button type="button" class="btn sm dark" data-a="partDel">Oui, supprimer</button></div>`; },
+  partDel: () => { const p = D.parts.find((x) => x.id === $("#nameForm").dataset.id); D.parts.splice(D.parts.indexOf(p), 1); log(`a supprimé la partie « ${p.nom} »`); modal(""); render(); },
+  pTop: (b) => movePrio(b.dataset.id, -999), pUp: (b) => movePrio(b.dataset.id, -1), pDown: (b) => movePrio(b.dataset.id, 1),
+  vote: (b) => { const i = D.idees.find((x) => x.id === b.dataset.id), k = i.votes.indexOf(ME); if (k < 0) i.votes.push(ME); else i.votes.splice(k, 1); keepScroll(render); },
+  iDel: (b) => { const i = D.idees.find((x) => x.id === b.dataset.id); D.idees.splice(D.idees.indexOf(i), 1); log(`a supprimé l'idée « ${i.titre} »`); keepScroll(render); },
+  mv: (b) => { const a = D.avance.find((x) => x.id === b.dataset.id), C = ["fait", "encours", "afaire"]; a.col = C[C.indexOf(a.col) + +b.dataset.d]; a.at = Date.now(); log(`a déplacé « ${a.titre} » vers « ${{ fait: "Fait", encours: "En cours", afaire: "À faire" }[a.col]} »`); keepScroll(render); },
+  avDel: (b) => { const a = D.avance.find((x) => x.id === b.dataset.id); D.avance.splice(D.avance.indexOf(a), 1); log(`a retiré l'étape « ${a.titre} »`); keepScroll(render); },
+};
+function movePrio(id, d) { const i = D.prio.indexOf(id), j = d === -999 ? 0 : Math.max(0, Math.min(D.prio.length - 1, i + d)); D.prio.splice(i, 1); D.prio.splice(j, 0, id);
+  log(`a placé « ${findRub(id).rb.nom} » en priorité n° ${j + 1}`); keepScroll(render); }
+function keepScroll(fn) { const y = scrollY; fn(); scrollTo(0, y); }
+
+document.addEventListener("click", (e) => {
+  const acc = e.target.closest(".acc"); if (acc) { loginSel = acc.dataset.u; renderLogin(); $("#pw").focus(); return; }
+  const b = e.target.closest("[data-a]"); if (!b || b.tagName === "SELECT") return; const f = A[b.dataset.a]; if (f) { if (b.tagName === "BUTTON" && b.type !== "submit") e.preventDefault(); f(b, e); }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.dataset.a === "istatut") { const i = D.idees.find((x) => x.id === e.target.dataset.id); i.statut = e.target.value; log(`a passé l'idée « ${i.titre} » en « ${e.target.selectedOptions[0].text} »`); keepScroll(render); }
+  if (e.target.id === "fF") { for (const f of e.target.files) FICH.push({ nom: f.name, ko: Math.max(1, Math.round(f.size / 1024)) }); e.target.value = ""; drawFiles(); }
+});
+document.addEventListener("input", (e) => { if (e.target.id === "q") { Q = e.target.value; const pos = e.target.selectionStart; render(); const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos); } });
+document.addEventListener("submit", (e) => {
+  e.preventDefault(); const f = e.target;
+  if (f.id === "loginForm") { if (!loginSel) return; ME = loginSel; try { localStorage.setItem(UKEY, ME); } catch (er) {} log("s'est connecté"); VIEW = "accueil"; location.hash = "accueil"; render(); scrollTo(0, 0); return; }
+  if (f.id === "itemForm") {
+    const v = { titre: $("#fT").value.trim(), detail: $("#fD").value.trim(), qui: [...f.querySelectorAll('[name=qui]:checked')].map((x) => x.value), autre: $("#fA").value.trim(), urgent: $("#fU").checked, fichiers: FICH, note: $("#fN").value.trim() };
+    if (!v.titre) return;
+    if (EDIT.id) { const { it } = findItem(EDIT.id); const added = v.fichiers.filter((x) => !it.fichiers.includes(x)).length; Object.assign(it, v); log(`a modifié « ${it.titre} »${added ? ` (${added} fichier${added > 1 ? "s" : ""} joint${added > 1 ? "s" : ""})` : ""}`); }
+    else { const { rb } = findRub(EDIT.rubId); rb.items.push({ id: uid(), ...v, recolte: null, envoye: null, par: ME, at: Date.now() }); log(`a ajouté « ${v.titre} » dans ${rb.nom}`); toast("Information ajoutée."); }
+    modal(""); keepScroll(render); return;
+  }
+  if (f.id === "nameForm") {
+    const kind = f.dataset.kind, nom = $("#nN").value.trim(), coul = f.querySelector("[name=coul]:checked")?.value || "orange"; if (!nom) return;
+    if (kind === "partNew") { D.parts.push({ id: uid(), nom, couleur: coul, rubs: [] }); log(`a créé la partie « ${nom} »`); }
+    else if (kind === "part") { const p = D.parts.find((x) => x.id === f.dataset.id); log(`a renommé la partie « ${p.nom} » en « ${nom} »`); p.nom = nom; p.couleur = coul; }
+    else if (kind === "rubNew") { const p = D.parts.find((x) => x.id === EDIT); p.rubs.push({ id: uid(), nom, items: [] }); log(`a créé la rubrique « ${nom} » dans ${p.nom}`); }
+    else { const { rb } = findRub(f.dataset.id); log(`a renommé la rubrique « ${rb.nom} » en « ${nom} »`); rb.nom = nom; }
+    modal(""); keepScroll(render); return;
+  }
+  if (f.id === "ideaForm") { const t = $("#iT").value.trim(); if (!t) return; D.idees.push({ id: uid(), titre: t, texte: $("#iX").value.trim(), cible: $("#iC").value, par: ME, at: Date.now(), votes: [ME], statut: "nouvelle" }); log(`a proposé l'idée « ${t} »`); render(); toast("Merci ! Votre idée est ajoutée."); return; }
+  if (f.id === "avForm") { const t = $("#aT").value.trim(); if (!t) return; D.avance.push({ id: uid(), titre: t, detail: $("#aX").value.trim(), col: $("#aC").value, par: ME, at: Date.now() }); log(`a ajouté l'étape « ${t} »`); keepScroll(render); }
+});
+// Glisser-déposer des priorités
+let dragId = null;
+document.addEventListener("dragstart", (e) => { const r = e.target.closest?.(".prow"); if (!r) return; dragId = r.dataset.id; r.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; });
+document.addEventListener("dragover", (e) => { const r = e.target.closest?.(".prow"); if (!r || !dragId) return; e.preventDefault(); document.querySelectorAll(".prow.over").forEach((x) => x.classList.remove("over")); r.classList.add("over"); });
+document.addEventListener("drop", (e) => { const r = e.target.closest?.(".prow"); if (!r || !dragId) return; e.preventDefault(); const to = D.prio.indexOf(r.dataset.id), from = D.prio.indexOf(dragId); movePrio(dragId, to - from); dragId = null; });
+document.addEventListener("dragend", () => { dragId = null; document.querySelectorAll(".prow").forEach((x) => x.classList.remove("drag", "over")); });
+
+function route() { const h = location.hash.slice(1); VIEW = VIEWS.some(([k]) => k === h) ? h : "accueil"; render(); }
+addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#modal").innerHTML) modal(""); });
+route();
+}
+</script>
+
+</body>
+</html>
